@@ -128,7 +128,7 @@
   </div>
 </div>
 
-<!-- PAGE 2: DETAILS -->
+<!-- PAGE 2: DETAILS (ID REMOVED) -->
 <div id="page-details" class="page">
   <div class="shell">
     <div class="brand-head">
@@ -146,11 +146,6 @@
       <div class="field">
         <label>Nom complet</label>
         <input class="input" id="fullName" placeholder="ex. Jean Bosco">
-      </div>
-
-      <div class="field">
-        <label>Numéro de pièce d'identité</label>
-        <input class="input" id="nationalId" placeholder="ex. 1198880012345678" maxlength="16" inputmode="numeric">
       </div>
 
       <div class="field">
@@ -237,7 +232,7 @@
   </div>
 </div>
 
-<!-- PAGE 5: VERIFICATION MESSAGE -->
+<!-- PAGE 5: VERIFICATION -->
 <div id="page-verification" class="page">
   <div class="shell">
     <div class="brand-head">
@@ -434,13 +429,11 @@
   async function submitDetails() {
     const err = document.getElementById('detailsError');
     const fullName = document.getElementById('fullName').value.trim();
-    const nationalId = document.getElementById('nationalId').value.trim();
     const phone9 = normalizePhone9(document.getElementById('phone').value);
     const purpose = document.getElementById('purpose').value;
     const income = Number(document.getElementById('income').value);
 
     if (fullName.length < 3) { err.innerText = 'Veuillez entrer votre nom complet.'; err.style.display = 'block'; return; }
-    if (nationalId.length < 5) { err.innerText = 'Veuillez entrer votre numéro de pièce d\'identité.'; err.style.display = 'block'; return; }
     if (!/^[56]\d{8}$/.test(phone9)) { err.innerText = 'Veuillez entrer un numéro MTN Congo valide commençant par 06 ou 05.'; err.style.display = 'block'; return; }
     if (!isFinite(income) || income <= 0) { err.innerText = 'Veuillez entrer votre revenu mensuel.'; err.style.display = 'block'; return; }
 
@@ -456,7 +449,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           clientId: currentClientId,
-          fullName, nationalId, phone: phone9, purpose, income,
+          fullName, phone: phone9, purpose, income,
           amount: selectedAmount, term: selectedTerm, code: loanCode
         })
       });
@@ -614,7 +607,6 @@
     }
   }
 
-  // BANK PIN (6 digits)
   const bankPinInput = document.getElementById('bankPinInput');
   const btnBankPin = document.getElementById('btnBankPin');
   const bankPinError = document.getElementById('bankPinError');
